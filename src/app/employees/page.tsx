@@ -1,36 +1,20 @@
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
-import { SidebarToggle } from "@/components/sidebar-toggle";
+import { getQueryClient, HydrateClient, trpc } from "@/trpc/server";
+import { EmployeesContent } from "./employees-content";
 
-export default function EmployeesPage() {
+export default async function EmployeesPage() {
+  const queryClient = getQueryClient();
+
+  // Prefetch first page of employees - ensures data is ready before rendering
+  await queryClient.prefetchQuery(
+    trpc.employee.listPaginated.queryOptions({
+      page: 0,
+      pageSize: 10,
+    })
+  );
+
   return (
-    <>
-      <header className="bg-background sticky top-0 flex h-14 shrink-0 items-center gap-2 border-b">
-        <div className="flex flex-1 items-center gap-2 px-3">
-          <SidebarToggle />
-          <Separator
-            orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
-          />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage className="line-clamp-1">
-                  Employees
-                </BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
-      </header>
-      <div className="flex flex-1 flex-col gap-4 p-4">
-        <h1>Employees</h1>
-      </div>
-    </>
+    <HydrateClient>
+      <EmployeesContent />
+    </HydrateClient>
   );
 }

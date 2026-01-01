@@ -1,8 +1,8 @@
 import { createTRPCRouter } from "../init";
-import { postRouter } from "./post";
+import { employeeRouter } from "./employee";
 
 export const appRouter = createTRPCRouter({
-  post: postRouter,
+  employee: employeeRouter,
 });
 
 // export type definition of API
