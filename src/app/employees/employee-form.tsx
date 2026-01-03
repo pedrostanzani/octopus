@@ -124,8 +124,6 @@ export function EmployeeForm({ onSubmit, isSubmitting }: EmployeeFormProps) {
         </FieldGroup>
       </FieldSet>
 
-      <FieldSeparator />
-
       <FieldSet>
         <FieldLegend>Employment Details</FieldLegend>
         <FieldGroup>
@@ -179,8 +177,6 @@ export function EmployeeForm({ onSubmit, isSubmitting }: EmployeeFormProps) {
           </Field>
         </FieldGroup>
       </FieldSet>
-
-      <FieldSeparator />
 
       <FieldSet>
         <FieldLegend>Bank Account Details</FieldLegend>
